@@ -7,765 +7,530 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --sky-top: #49b6ff;
-      --sky-mid: #9be0ff;
-      --meadow-light: #7ed957;
-      --meadow-mid: #5cb833;
-      --meadow-dark: #428f22;
-      --cream: #fff9eb;
-      --cream-deep: #f5e6c4;
-      --cream-border: #d8b474;
-      --cream-shadow: #b88c4a;
-      --ink: #2b1d0e;
-      --muted: #6f563d;
-      --green: #37c853;
-      --green-top: #5be274;
-      --green-bot: #1e9635;
-      --blue: #3888ff;
-      --blue-top: #63a4ff;
-      --blue-bot: #1d5fd1;
-      --gold: #ffae19;
-      --gold-top: #ffd059;
-      --gold-bot: #d97e00;
-      --red: #ef4444;
-      --red-bot: #b91c1c;
+      --sky-a: #47b5ff;
+      --sky-b: #bfeaff;
+      --grass-a: #7cd654;
+      --grass-b: #4ca326;
+      --card-a: #fffdf8;
+      --card-b: #f6e7c6;
+      --border: #d4ae6a;
+      --shadow: #b0853e;
+      --ink: #2a1b0c;
+      --muted: #6d543b;
+      --green-a: #53dc6c;
+      --green-b: #1e9436;
+      --blue-a: #5da1ff;
+      --blue-b: #1f5fd1;
+      --gold-a: #ffd15c;
+      --gold-b: #d97c00;
+      --red-a: #ff6b6b;
+      --red-b: #b91c1c;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       min-height: 100vh;
       color: var(--ink);
       background:
-        radial-gradient(circle at 18% 12%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 22%),
-        radial-gradient(circle at 78% 8%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 26%),
-        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 26%, var(--meadow-light) 26%, var(--meadow-mid) 68%, var(--meadow-dark) 100%);
-      padding-bottom: 92px;
+        linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 24%, var(--grass-a) 24%, var(--grass-b) 100%);
+      padding-bottom: 86px;
       overflow-x: hidden;
     }
 
-    .shell {
-      max-width: 460px;
+    .wrap {
+      max-width: 440px;
       margin: 0 auto;
-      padding: 10px 12px 16px;
+      padding: 10px 12px 12px;
     }
 
-    /* Top Balances Bar (Milk & USDT only) */
-    .top-balances {
+    /* Top Balances (ONLY Milk & USDT) */
+    .top-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 10px;
     }
 
-    .bal-box {
-      background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 4px 0 var(--cream-shadow), 0 6px 14px rgba(24, 52, 12, 0.22);
+    .bal-card {
+      background: linear-gradient(180deg, var(--card-a), var(--card-b));
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 0 var(--shadow);
       border-radius: 16px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
 
-    .bal-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-
-    .icon-orb {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      flex-shrink: 0;
-      border: 2px solid rgba(255,255,255,0.85);
-      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2), 0 2px 5px rgba(0,0,0,0.18);
+    .bal-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .orb {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 900; font-size: 15px;
+      border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); flex-shrink: 0;
     }
-    .orb-milk { background: linear-gradient(180deg, #ffffff 0%, #cceeff 100%); }
-    .orb-usdt { background: linear-gradient(180deg, #4cd9a8 0%, #169c6e 100%); color: #fff; font-weight: 900; font-size: 15px; }
+    .orb-m { background: #e0f4ff; }
+    .orb-u { background: #1ea878; color: #fff; }
+    .bal-lbl { font-size: 10px; font-weight: 900; color: var(--muted); text-transform: uppercase; }
+    .bal-val { font-size: 14px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .bal-tag { font-size: 10px; font-weight: 900; letter-spacing: 0.5px; color: var(--muted); text-transform: uppercase; }
-    .bal-num { font-size: 15px; font-weight: 900; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Chunky 3D Gloss Buttons */
-    .g-btn {
-      position: relative;
+    /* Buttons */
+    .btn {
       border: none;
-      border-radius: 14px;
+      border-radius: 12px;
       font-weight: 900;
       cursor: pointer;
       color: #fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-      transition: transform 0.08s ease, filter 0.12s ease;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.35);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      user-select: none;
+      gap: 5px;
+      transition: transform 0.08s ease;
     }
-    .g-btn::after {
-      content: "";
-      position: absolute;
-      top: 2px; left: 6%; right: 6%;
-      height: 42%;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0.04));
-      pointer-events: none;
-    }
-    .g-btn:active { transform: translateY(3px); }
-    .g-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn:active { transform: translateY(2px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-    .btn-green {
-      background: linear-gradient(180deg, var(--green-top) 0%, var(--green) 48%, var(--green-bot) 100%);
-      box-shadow: 0 4px 0 #146b25, 0 6px 12px rgba(0,0,0,0.2);
-    }
-    .btn-blue {
-      background: linear-gradient(180deg, var(--blue-top) 0%, var(--blue) 48%, var(--blue-bot) 100%);
-      box-shadow: 0 4px 0 #134194, 0 6px 12px rgba(0,0,0,0.2);
-    }
-    .btn-gold {
-      background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold) 50%, var(--gold-bot) 100%);
-      box-shadow: 0 4px 0 #9c5800, 0 6px 12px rgba(0,0,0,0.2);
-      color: #2b1a00;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.45);
-    }
-    .btn-red {
-      background: linear-gradient(180deg, #ff7070 0%, var(--red) 50%, var(--red-bot) 100%);
-      box-shadow: 0 4px 0 #7f1212, 0 6px 12px rgba(0,0,0,0.2);
-    }
+    .b-green { background: linear-gradient(180deg, var(--green-a), var(--green-b)); box-shadow: 0 3px 0 #136624; }
+    .b-blue  { background: linear-gradient(180deg, var(--blue-a), var(--blue-b)); box-shadow: 0 3px 0 #143f8f; }
+    .b-gold  { background: linear-gradient(180deg, var(--gold-a), var(--gold-b)); box-shadow: 0 3px 0 #945200; color: #291800; text-shadow: none; }
+    .b-red   { background: linear-gradient(180deg, var(--red-a), var(--red-b)); box-shadow: 0 3px 0 #7a1212; }
 
-    .btn-xs { padding: 6px 10px; font-size: 11px; border-radius: 10px; }
-    .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 12px; }
-    .btn-lg { width: 100%; padding: 13px 16px; font-size: 15px; border-radius: 16px; }
+    .b-xs { padding: 6px 10px; font-size: 11px; border-radius: 10px; }
+    .b-sm { padding: 8px 12px; font-size: 12.5px; }
+    .b-full { width: 100%; padding: 12px 14px; font-size: 14px; border-radius: 14px; }
 
-    /* Cream Parchment Cards */
-    .p-card {
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream) 75%, var(--cream-deep) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 5px 0 var(--cream-shadow), 0 8px 18px rgba(18, 42, 8, 0.25);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .banner-strip {
-      background: linear-gradient(180deg, #ffd257 0%, #f59e0b 100%);
-      border: 2.5px solid #d97706;
-      box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(0,0,0,0.22);
+    /* Cards */
+    .card {
+      background: linear-gradient(180deg, var(--card-a), var(--card-b));
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 0 var(--shadow);
       border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      color: #2c1804;
+      padding: 13px;
+      margin-bottom: 10px;
     }
 
-    .section-hd {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .section-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 600;
-      line-height: 1.4;
+    .title { font-size: 16px; font-weight: 900; margin-bottom: 3px; }
+    .sub { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.38; }
+
+    /* Farm Hero */
+    .farm-box {
+      background: linear-gradient(180deg, #67c5ff 0%, #c6ecff 38%, #7cd654 38%, #4ca326 100%);
+      border: 2.5px solid #35731b;
+      box-shadow: 0 5px 0 #224d10;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 10px;
     }
 
-    /* Farm Scene Visual */
-    .farm-scene {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 3px solid #38761d;
-      box-shadow: 0 6px 0 #234d11, 0 10px 20px rgba(0,0,0,0.28);
-      margin-bottom: 12px;
-      background: linear-gradient(180deg, #69c7ff 0%, #bdeaff 42%, #82e05b 42%, #59b330 100%);
-    }
-
-    .scene-top {
-      padding: 12px 12px 8px;
+    .farm-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .farm-badge {
-      background: rgba(255, 249, 235, 0.94);
-      border: 2px solid var(--cream-border);
-      border-radius: 14px;
-      padding: 7px 11px;
-      box-shadow: 0 3px 0 var(--cream-shadow);
-    }
-
-    .barn-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 14px 8px;
-      gap: 10px;
-    }
-
-    .barn-art {
-      display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255,255,255,0.25);
-      backdrop-filter: blur(2px);
-      border: 2px solid rgba(255,255,255,0.55);
-      border-radius: 16px;
-      padding: 8px 12px;
+      margin-bottom: 10px;
     }
 
-    .fence-line {
-      height: 14px;
-      background: repeating-linear-gradient(
-        90deg,
-        #d99b52 0px,
-        #d99b52 14px,
-        transparent 14px,
-        transparent 24px
-      );
-      border-top: 3px solid #a86c28;
-      border-bottom: 3px solid #a86c28;
-      background-color: rgba(168, 108, 40, 0.25);
+    .pill-light {
+      background: rgba(255, 253, 248, 0.94);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
     }
 
     .pasture {
-      padding: 10px 12px 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      min-height: 76px;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 14px;
+      padding: 9px;
+      min-height: 54px;
       align-items: center;
     }
 
-    .pasture-cow {
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream-deep) 100%);
-      border: 2px solid var(--cream-border);
-      box-shadow: 0 3px 0 var(--cream-shadow);
-      border-radius: 14px;
-      padding: 6px 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .cow-tag {
+      background: var(--card-a);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 9px;
       font-size: 12px;
       font-weight: 800;
-      animation: bob 2.6s ease-in-out infinite;
-    }
-    .pasture-cow:nth-child(2n) { animation-delay: 0.7s; }
-
-    @keyframes bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
     }
 
-    /* Warehouse Collect Bar */
-    .warehouse-bar {
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 5px 0 var(--cream-shadow), 0 8px 18px rgba(0,0,0,0.22);
-      border-radius: 20px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .cap-track {
-      height: 12px;
-      background: #e9d5ae;
-      border-radius: 999px;
+    .bar-bg {
+      height: 10px;
+      background: #e7d3ad;
+      border-radius: 99px;
       overflow: hidden;
-      border: 1.5px solid var(--cream-border);
-      margin: 8px 0 10px;
+      border: 1px solid var(--border);
+      margin: 8px 0;
     }
-    .cap-fill {
+    .bar-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #4ade80, #16a34a);
-      transition: width 0.35s ease;
     }
 
-    /* Cow Shop Cards (5 Varieties) */
-    .cow-card {
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream) 75%, var(--cream-deep) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 5px 0 var(--cream-shadow), 0 8px 16px rgba(0,0,0,0.2);
-      border-radius: 20px;
-      padding: 12px;
-      margin-bottom: 12px;
-      position: relative;
+    /* List items */
+    .item-card {
+      background: #fffdf9;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 8px;
     }
 
-    .cow-card-top {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .cow-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      flex-shrink: 0;
-      border: 2.5px solid #fff;
-      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.18);
-    }
-    .tier-1 { background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%); }
-    .tier-2 { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); }
-    .tier-3 { background: linear-gradient(180deg, #fb923c 0%, #c2410c 100%); }
-    .tier-4 { background: linear-gradient(180deg, #f87171 0%, #b91c1c 100%); }
-    .tier-5 { background: linear-gradient(180deg, #c084fc 0%, #7e22ce 100%); }
-
-    .rate-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .r-pill {
-      background: #efe0bf;
-      border: 1.5px solid var(--cream-border);
-      border-radius: 999px;
-      padding: 3px 9px;
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .tag {
+      background: #f1e2c2;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 2px 8px;
       font-size: 11px;
       font-weight: 800;
-      color: var(--ink);
     }
 
-    .qty-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #f3e4c3;
-      border: 2px solid var(--cream-border);
-      border-radius: 12px;
-      padding: 4px 8px;
-      margin-top: 10px;
-    }
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1.5px solid var(--cream-border);
-      background: #fffdf8;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .qty-val { min-width: 22px; text-align: center; font-weight: 900; font-size: 14px; }
-
-    /* Tasks & Referral Levels */
-    .task-row {
-      background: #fffdf8;
-      border: 2px solid var(--cream-border);
-      box-shadow: 0 3px 0 var(--cream-shadow);
-      border-radius: 16px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .lvl-grid {
+    .lvl-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin: 10px 0 12px;
+      margin: 10px 0;
     }
-    .lvl-box {
-      border-radius: 16px;
-      padding: 10px 6px;
-      text-align: center;
-      border: 2px solid rgba(0,0,0,0.14);
-      box-shadow: 0 4px 0 rgba(0,0,0,0.14);
-    }
-    .lvl-1 { background: linear-gradient(180deg, #fff6df 0%, #f3dfb3 100%); }
-    .lvl-2 { background: linear-gradient(180deg, #dff3ff 0%, #b7e2ff 100%); }
-    .lvl-3 { background: linear-gradient(180deg, #e1ffe9 0%, #b5f5c5 100%); }
-    .lvl-pct { font-size: 20px; font-weight: 900; color: #15803d; }
-    .lvl-lbl { font-size: 11px; font-weight: 800; color: var(--ink); margin-top: 2px; }
-
-    /* Inputs & Copy Boxes */
-    .field-input, .field-select {
-      width: 100%;
-      padding: 11px 12px;
+    .lvl-card {
+      background: #fffdf8;
+      border: 1.5px solid var(--border);
       border-radius: 14px;
-      border: 2px solid var(--cream-border);
-      background: #fffdf9;
-      font-size: 13.5px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+    .lvl-num { font-size: 18px; font-weight: 900; color: #15803d; }
+
+    /* Inputs */
+    .inp, .sel {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
       margin-top: 6px;
       margin-bottom: 8px;
       outline: none;
     }
-    .field-input:focus { border-color: var(--blue); }
 
-    .copy-box {
+    .copy-line {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      background: #f5ebd4;
-      border: 2px solid var(--cream-border);
-      border-radius: 14px;
+      background: #f3e5c7;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       padding: 8px 10px;
       margin: 6px 0 10px;
-    }
-    .copy-text {
-      flex: 1;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
-      color: var(--ink);
       word-break: break-all;
     }
 
-    /* Bottom Dock Navigation (5 Tabs Matching Reference) */
-    .dock-nav {
+    /* Bottom Dock */
+    .dock {
       position: fixed;
       left: 50%;
       bottom: 8px;
       transform: translateX(-50%);
       width: calc(100% - 16px);
-      max-width: 444px;
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream-deep) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 5px 0 var(--cream-shadow), 0 10px 24px rgba(0,0,0,0.32);
-      border-radius: 22px;
+      max-width: 424px;
+      background: linear-gradient(180deg, var(--card-a), var(--card-b));
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 0 var(--shadow);
+      border-radius: 18px;
       padding: 5px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      z-index: 60;
+      gap: 3px;
+      z-index: 50;
     }
 
-    .dock-item {
+    .d-btn {
       border: none;
       background: transparent;
-      border-radius: 16px;
+      border-radius: 13px;
       padding: 6px 2px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 2px;
-      color: var(--muted);
       font-size: 10.5px;
       font-weight: 800;
-      transition: all 0.14s ease;
+      color: var(--muted);
     }
-    .dock-item .d-ico { font-size: 19px; line-height: 1.05; }
-    .dock-item.active {
-      background: linear-gradient(180deg, var(--green-top) 0%, var(--green) 55%, var(--green-bot) 100%);
+    .d-btn.active {
+      background: linear-gradient(180deg, var(--green-a), var(--green-b));
       color: #fff;
-      box-shadow: 0 3px 0 #146b25;
-      transform: translateY(-2px);
     }
 
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .hidden { display: none !important; }
 
     .toast {
       position: fixed;
-      top: 14px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(24, 24, 27, 0.95);
+      background: #18181b;
       color: #fff;
-      border: 1.5px solid rgba(255,255,255,0.22);
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 12.5px;
       font-weight: 800;
-      z-index: 120;
+      z-index: 100;
       display: none;
       max-width: 90%;
       text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
     }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
-  <div class="shell">
-    <!-- Top Balances: ONLY Milk & USDT -->
-    <div class="top-balances">
-      <div class="bal-box">
-        <div class="bal-left">
-          <div class="icon-orb orb-milk">🥛</div>
+  <div class="wrap">
+    <!-- Top Bar: ONLY Milk & USDT -->
+    <div class="top-grid">
+      <div class="bal-card">
+        <div class="bal-meta">
+          <div class="orb orb-m">🥛</div>
           <div>
-            <div class="bal-tag">Milk</div>
-            <div id="hdr-milk" class="bal-num">0.00</div>
+            <div class="bal-lbl">Milk</div>
+            <div id="top-milk" class="bal-val">0.00</div>
           </div>
         </div>
-        <button class="g-btn btn-green btn-xs" onclick="switchTab('wallet')">Swap</button>
+        <button class="btn b-green b-xs" onclick="openTab('wallet')">Swap</button>
       </div>
 
-      <div class="bal-box">
-        <div class="bal-left">
-          <div class="icon-orb orb-usdt">$</div>
+      <div class="bal-card">
+        <div class="bal-meta">
+          <div class="orb orb-u">$</div>
           <div>
-            <div class="bal-tag">USDT</div>
-            <div id="hdr-usdt" class="bal-num">$0.00</div>
+            <div class="bal-lbl">USDT</div>
+            <div id="top-usdt" class="bal-val">$0.00</div>
           </div>
         </div>
-        <button class="g-btn btn-blue btn-xs" onclick="switchTab('wallet')">Wallet</button>
+        <button class="btn b-blue b-xs" onclick="openTab('wallet')">Wallet</button>
       </div>
     </div>
 
-    <!-- SCREEN 1: FARM -->
-    <section id="screen-farm">
-      <div class="farm-scene">
-        <div class="scene-top">
-          <div class="farm-badge">
+    <!-- TAB 1: FARM -->
+    <div id="tab-farm">
+      <div class="farm-box">
+        <div class="farm-head">
+          <div class="pill-light">
             <div style="font-size:15px;font-weight:900;">🏡 Moo Valley</div>
-            <div style="font-size:11px;font-weight:700;color:var(--muted);">15-Day Age • 10% Daily • 24h Cap</div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);">15 Days • 10% Daily • 24h Cap</div>
           </div>
-          <button class="g-btn btn-gold btn-sm" onclick="toggleAdmin()">⚙️ Admin</button>
+          <div style="display:flex;gap:6px;">
+            <!-- Hidden unless current user telegram_id === OWNER_TELEGRAM_ID -->
+            <button id="owner-admin-btn" class="btn b-gold b-xs hidden" onclick="openTab('admin')">🛡️ Admin</button>
+            <button class="btn b-green b-xs" onclick="openTab('shop')">+ Buy</button>
+          </div>
         </div>
 
-        <div class="barn-row">
-          <div class="barn-art">
-            <span style="font-size:34px;">🏚️</span>
-            <div>
-              <div style="font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.45);">Dairy Barn & Tank</div>
-              <div style="font-size:11px;font-weight:800;color:#fef08a;text-shadow:0 1px 2px rgba(0,0,0,0.45);">
-                Daily Output: <span id="scene-daily-milk">0</span> Milk/d
-              </div>
-            </div>
-          </div>
-          <button class="g-btn btn-green btn-sm" onclick="switchTab('shop')">+ Buy Cow</button>
-        </div>
-
-        <div class="fence-line"></div>
-
-        <div id="pasture-cows" class="pasture">
-          <div class="pasture-cow">🐄 Loading pasture...</div>
+        <div id="pasture" class="pasture">
+          <span class="cow-tag">No active cows yet</span>
         </div>
       </div>
 
-      <!-- Warehouse & Collect Card -->
-      <div class="warehouse-bar">
+      <div class="card">
         <div class="row">
           <div>
-            <div class="section-hd">Warehouse: <span id="wh-ready">0</span> Milk</div>
-            <div class="section-sub">24h Cap: <strong id="wh-cap">0</strong> Milk • Swap: <strong id="wh-rate">1000</strong> Milk = $1</div>
+            <div class="title">Warehouse: <span id="wh-ready">0.00</span> Milk</div>
+            <div class="sub">24h Cap: <strong id="wh-cap">0</strong> Milk • Swap: <strong id="wh-rate">1000</strong> = $1</div>
           </div>
-          <button id="btn-collect" class="g-btn btn-green btn-sm" onclick="collectMilk()">🪣 Collect</button>
+          <button class="btn b-green b-sm" onclick="collectMilk()">🪣 Collect</button>
         </div>
-        <div class="cap-track">
-          <div id="wh-bar" class="cap-fill"></div>
-        </div>
-        <div class="row section-sub">
-          <span id="wh-status-txt">Ready to collect</span>
-          <span>Active Cows: <strong id="active-cow-count">0</strong></span>
+        <div class="bar-bg"><div id="wh-bar" class="bar-fill"></div></div>
+        <div class="row sub">
+          <span id="wh-pct-txt">0% full</span>
+          <span>Active Cows: <strong id="wh-cows">0</strong></span>
         </div>
       </div>
 
-      <!-- My Cows List (15-Day Expiry & Repurchase) -->
-      <div class="p-card">
-        <div class="section-hd" style="margin-bottom:8px;">My Cows (15-Day Lifecycle)</div>
-        <div id="my-cows-list" class="section-sub">No cows yet. Visit Shop to buy!</div>
+      <div class="card">
+        <div class="title">My Cows (15-Day Lifecycle)</div>
+        <div id="my-cows" class="sub" style="margin-top:6px;">No cows purchased yet.</div>
       </div>
-    </section>
+    </div>
 
-    <!-- SCREEN 2: COW SHOP (5 Varieties: $5, $10, $25, $35, $50) -->
-    <section id="screen-shop" class="hidden">
-      <div class="banner-strip">
-        <div>
-          <div style="font-size:16px;font-weight:900;">🐄 Cow Shop</div>
-          <div style="font-size:12px;font-weight:700;">15 Days Age • 10% Daily • Repurchase after expiry</div>
+    <!-- TAB 2: SHOP -->
+    <div id="tab-shop" class="hidden">
+      <div class="card">
+        <div class="title">🐄 Cow Shop (5 Varieties)</div>
+        <div class="sub">15-day age • 10% daily milk • Expire hone ke baad repurchase karein.</div>
+      </div>
+      <div id="shop-list"></div>
+    </div>
+
+    <!-- TAB 3: TASKS -->
+    <div id="tab-tasks" class="hidden">
+      <div class="card">
+        <div class="title">📋 Tasks</div>
+        <div class="sub" style="margin-bottom:8px;">Complete tasks for Milk or USDT rewards.</div>
+        <div id="tasks-list" class="sub">Loading...</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: INVITE (USDT Only) -->
+    <div id="tab-invite" class="hidden">
+      <div class="card">
+        <div class="title">🤝 Invite Friends (USDT Only)</div>
+        <div class="sub">Multi-level commissions paid strictly in USDT.</div>
+        <div id="ref-levels" class="lvl-row"></div>
+        <div class="copy-line">
+          <span id="ref-link">Loading...</span>
+          <button class="btn b-gold b-xs" onclick="copyVal('ref-link', 'Invite link copied!')">Copy</button>
         </div>
-        <span style="font-size:28px;">🌾</span>
-      </div>
-      <div id="shop-cards"></div>
-    </section>
-
-    <!-- SCREEN 3: TASKS -->
-    <section id="screen-tasks" class="hidden">
-      <div class="banner-strip">
-        <div>
-          <div style="font-size:16px;font-weight:900;">📋 Tasks & Missions</div>
-          <div style="font-size:12px;font-weight:700;">Complete tasks for instant Milk or USDT rewards</div>
+        <button class="btn b-green b-full" onclick="shareLink()">📤 Invite Friends</button>
+        <div class="sub" style="margin-top:10px;text-align:center;">
+          Total Direct Invites: <strong id="ref-total">0</strong>
         </div>
-        <span style="font-size:28px;">🎯</span>
       </div>
-      <div class="p-card">
-        <div id="tasks-container" class="section-sub">Loading tasks...</div>
-      </div>
-    </section>
+    </div>
 
-    <!-- SCREEN 4: INVITE / CO-OP (USDT Commission Only) -->
-    <section id="screen-invite" class="hidden">
-      <div class="banner-strip">
-        <div>
-          <div style="font-size:16px;font-weight:900;">🤝 Invite & Earn USDT</div>
-          <div style="font-size:12px;font-weight:700;">Multi-level commissions paid ONLY in USDT</div>
+    <!-- TAB 5: WALLET -->
+    <div id="tab-wallet" class="hidden">
+      <div class="card">
+        <div class="title">🔄 Swap Milk to USDT</div>
+        <div class="sub">Rate: <strong id="sw-rate">1000</strong> Milk = $1 • Milk: <strong id="sw-bal">0.00</strong></div>
+        <input id="sw-input" type="number" class="inp" placeholder="Enter Milk (e.g. 1000)" oninput="calcSwapPreview()" />
+        <div id="sw-prev" class="sub" style="margin-bottom:8px;">Receive: $0.00 USDT</div>
+        <button class="btn b-gold b-full" onclick="swapMilk()">Swap to USDT</button>
+      </div>
+
+      <div class="card">
+        <div class="title">⬇️ Auto USDT Deposit (TON + Memo)</div>
+        <div class="sub">Master TON Wallet:</div>
+        <div class="copy-line">
+          <span id="dep-wallet">-</span>
+          <button class="btn b-blue b-xs" onclick="copyVal('dep-wallet', 'Wallet copied!')">Copy</button>
         </div>
-        <span style="font-size:28px;">💵</span>
+        <div class="sub">Memo / Comment (Telegram ID — Required):</div>
+        <div class="copy-line">
+          <span id="dep-memo">-</span>
+          <button class="btn b-green b-xs" onclick="copyVal('dep-memo', 'Memo copied!')">Copy</button>
+        </div>
       </div>
 
-      <div class="p-card">
-        <div class="section-hd">Your Referral Link</div>
-        <div class="section-sub">Share with friends — earn USDT commissions automatically.</div>
+      <div class="card">
+        <div class="title">⬆️ Manual USDT Withdraw</div>
+        <div class="sub">Available: <strong id="wd-bal">$0.00</strong> • Min: <strong id="wd-min">10</strong> USDT</div>
+        <input id="wd-addr" type="text" class="inp" placeholder="Your USDT / TON Wallet Address" />
+        <input id="wd-amt" type="number" step="0.01" class="inp" placeholder="Amount in USDT" />
+        <button class="btn b-blue b-full" onclick="withdrawUsdt()">Request Withdrawal</button>
+      </div>
+    </div>
 
-        <div id="ref-levels-grid" class="lvl-grid"></div>
-
-        <div class="copy-box">
-          <div id="ref-link-text" class="copy-text">Loading link...</div>
-          <button class="g-btn btn-gold btn-xs" onclick="copyTextValue(document.getElementById('ref-link-text').textContent, 'Invite link copied!')">Copy</button>
+    <!-- OWNER-ONLY ADMIN PANEL -->
+    <div id="tab-admin" class="hidden">
+      <div class="card">
+        <div class="row" style="margin-bottom:6px;">
+          <div class="title">🛡️ Owner Admin Panel</div>
+          <button class="btn b-red b-xs" onclick="openTab('farm')">Back to Farm</button>
         </div>
+        <input id="adm-secret" type="password" class="inp" placeholder="ADMIN_SECRET" />
 
-        <button class="g-btn btn-green btn-lg" onclick="shareInvite()">📤 Invite Friends</button>
-
-        <div class="grid-2" style="margin-top:12px;">
-          <div class="lvl-box lvl-1">
-            <div id="stat-invites" style="font-size:18px;font-weight:900;">0</div>
-            <div class="lvl-lbl">Direct Invites</div>
+        <!-- 1. Manual USDT Credit -->
+        <div class="item-card">
+          <div style="font-size:13px;font-weight:900;">💵 Manual USDT Credit / Adjust</div>
+          <div class="g2">
+            <input id="adm-cred-tg" type="text" class="inp" placeholder="Target Telegram ID" />
+            <input id="adm-cred-amt" type="number" step="0.01" class="inp" placeholder="Amount (+/- USDT)" />
           </div>
-          <div class="lvl-box lvl-3">
-            <div style="font-size:18px;font-weight:900;">USDT</div>
-            <div class="lvl-lbl">Payout Currency</div>
+          <button class="btn b-green b-sm" onclick="admCreditUsdt()">Credit USDT</button>
+        </div>
+
+        <!-- 2. Ban / Unban User -->
+        <div class="item-card">
+          <div style="font-size:13px;font-weight:900;">🚫 Ban / Unban User</div>
+          <input id="adm-ban-tg" type="text" class="inp" placeholder="Target Telegram ID" />
+          <div class="g2">
+            <button class="btn b-red b-sm" onclick="admBanUser(true)">Ban User</button>
+            <button class="btn b-blue b-sm" onclick="admBanUser(false)">Unban User</button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- SCREEN 5: WALLET (Swap + Auto TON Deposit w/ Memo + Manual Withdraw) -->
-    <section id="screen-wallet" class="hidden">
-      <div class="banner-strip">
-        <div>
-          <div style="font-size:16px;font-weight:900;">💼 USDT & Milk Wallet</div>
-          <div style="font-size:12px;font-weight:700;">Swap Milk • Auto TON Deposit • Manual Withdraw</div>
-        </div>
-        <span style="font-size:28px;">💎</span>
-      </div>
-
-      <!-- Swap Milk -> USDT -->
-      <div class="p-card">
-        <div class="section-hd">🥛➡️💵 Swap Milk to USDT</div>
-        <div class="section-sub">
-          Rate: <strong id="wallet-swap-rate">1000</strong> Milk = <strong>1 USDT</strong> • Balance: <strong id="wallet-milk-bal">0.00</strong> Milk
-        </div>
-        <input id="swap-amt" type="number" class="field-input" placeholder="Enter Milk (e.g. 1000)" oninput="previewSwap()" />
-        <div id="swap-preview" class="section-sub" style="margin-bottom:8px;">You will receive: $0.00 USDT</div>
-        <button class="g-btn btn-gold btn-lg" onclick="doSwap()">🔄 Swap to USDT</button>
-      </div>
-
-      <!-- Automatic TON USDT Deposit with Memo -->
-      <div class="p-card">
-        <div class="section-hd">⬇️ Automatic USDT Deposit (TON)</div>
-        <div class="section-sub">Send USDT (TON Jetton) to master wallet with your Telegram ID as Memo/Comment:</div>
-
-        <div class="section-sub" style="margin-top:8px;font-weight:800;color:var(--ink);">Master TON Wallet</div>
-        <div class="copy-box">
-          <div id="dep-wallet" class="copy-text">-</div>
-          <button class="g-btn btn-blue btn-xs" onclick="copyTextValue(document.getElementById('dep-wallet').textContent, 'TON wallet copied!')">Copy</button>
+        <!-- 3. Global Settings -->
+        <div class="item-card">
+          <div style="font-size:13px;font-weight:900;">⚙️ Global Settings</div>
+          <div class="g3">
+            <input id="adm-rate" type="number" class="inp" placeholder="Milk/$1" />
+            <input id="adm-cap" type="number" class="inp" placeholder="Cap Hr" />
+            <input id="adm-minwd" type="number" step="0.1" class="inp" placeholder="Min WD" />
+          </div>
+          <button class="btn b-blue b-sm" onclick="admSaveSettings()">Save Settings</button>
         </div>
 
-        <div class="section-sub" style="font-weight:800;color:var(--ink);">Memo / Comment (Telegram ID)</div>
-        <div class="copy-box">
-          <div id="dep-memo" class="copy-text">-</div>
-          <button class="g-btn btn-green btn-xs" onclick="copyTextValue(document.getElementById('dep-memo').textContent, 'Memo copied!')">Copy</button>
+        <!-- 4. Edit Cow Tier -->
+        <div class="item-card">
+          <div style="font-size:13px;font-weight:900;">🐄 Edit Cow Tier (ID 1–5)</div>
+          <div class="g3">
+            <input id="adm-cow-id" type="number" class="inp" placeholder="ID 1-5" />
+            <input id="adm-cow-price" type="number" step="0.1" class="inp" placeholder="Price $" />
+            <input id="adm-cow-days" type="number" class="inp" placeholder="Days" />
+          </div>
+          <button class="btn b-gold b-sm" onclick="admSaveCow()">Update Cow</button>
         </div>
-      </div>
 
-      <!-- Manual Withdraw Request -->
-      <div class="p-card">
-        <div class="section-hd">⬆️ Manual USDT Withdraw</div>
-        <div class="section-sub">
-          Available: <strong id="wd-bal">$0.00</strong> • Min Withdraw: <strong id="wd-min">10</strong> USDT
+        <!-- 5. Add Task -->
+        <div class="item-card">
+          <div style="font-size:13px;font-weight:900;">📋 Add Task</div>
+          <input id="adm-task-title" type="text" class="inp" placeholder="Task title" />
+          <div class="g2">
+            <select id="adm-task-curr" class="sel">
+              <option value="milk">Milk</option>
+              <option value="usdt">USDT</option>
+            </select>
+            <input id="adm-task-amt" type="number" step="0.01" class="inp" placeholder="Reward" />
+          </div>
+          <button class="btn b-green b-sm" onclick="admAddTask()">+ Add Task</button>
         </div>
-        <input id="wd-addr" type="text" class="field-input" placeholder="Enter your USDT / TON wallet address" />
-        <input id="wd-amt" type="number" step="0.01" class="field-input" placeholder="Amount in USDT" />
-        <button class="g-btn btn-blue btn-lg" onclick="doWithdraw()">Request Withdrawal</button>
-      </div>
-    </section>
 
-    <!-- ADMIN CONTROL DRAWER -->
-    <section id="admin-drawer" class="p-card hidden" style="border-color:#92400e;background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%);">
-      <div class="row" style="margin-bottom:8px;">
-        <div class="section-hd">🛡️ Admin Panel</div>
-        <button class="g-btn btn-red btn-xs" onclick="toggleAdmin()">✕ Close</button>
+        <!-- 6. Withdrawals & TON Sync -->
+        <div class="g2">
+          <button class="btn b-blue b-sm" onclick="admLoadWd()">Withdrawals</button>
+          <button class="btn b-gold b-sm" onclick="admSyncTon()">Sync TON</button>
+        </div>
+        <div id="adm-wd-box" class="sub" style="margin-top:8px;"></div>
       </div>
-      <input id="adm-secret" type="password" class="field-input" placeholder="Enter ADMIN_SECRET" />
-
-      <div class="section-sub" style="font-weight:900;color:var(--ink);margin-top:6px;">Global Settings</div>
-      <div class="grid-3">
-        <input id="adm-rate" type="number" class="field-input" placeholder="Milk/$1 (1000)" />
-        <input id="adm-cap" type="number" class="field-input" placeholder="Cap Hr (24)" />
-        <input id="adm-minwd" type="number" step="0.1" class="field-input" placeholder="Min WD" />
-      </div>
-      <button class="g-btn btn-green btn-sm" onclick="admSaveSettings()">Save Settings</button>
-
-      <div class="section-sub" style="font-weight:900;color:var(--ink);margin-top:12px;">Update Cow Tier (ID 1–5)</div>
-      <div class="grid-3">
-        <input id="adm-cow-id" type="number" class="field-input" placeholder="ID (1-5)" />
-        <input id="adm-cow-price" type="number" step="0.1" class="field-input" placeholder="Price $" />
-        <input id="adm-cow-days" type="number" class="field-input" placeholder="Days (15)" />
-      </div>
-      <button class="g-btn btn-blue btn-sm" onclick="admSaveCow()">Update Cow</button>
-
-      <div class="section-sub" style="font-weight:900;color:var(--ink);margin-top:12px;">Add New Task</div>
-      <input id="adm-task-title" type="text" class="field-input" placeholder="Task title (e.g. Join Channel)" />
-      <div class="grid-2">
-        <select id="adm-task-curr" class="field-select">
-          <option value="milk">Milk Reward</option>
-          <option value="usdt">USDT Reward</option>
-        </select>
-        <input id="adm-task-amt" type="number" step="0.01" class="field-input" placeholder="Reward amount" />
-      </div>
-      <button class="g-btn btn-gold btn-sm" onclick="admAddTask()">+ Add Task</button>
-
-      <div class="grid-2" style="margin-top:12px;">
-        <button class="g-btn btn-blue btn-sm" onclick="admLoadWithdrawals()">Withdrawals</button>
-        <button class="g-btn btn-green btn-sm" onclick="admSyncDeposits()">Sync TON</button>
-      </div>
-      <div id="adm-wd-output" class="section-sub" style="margin-top:8px;"></div>
-    </section>
+    </div>
   </div>
 
-  <!-- 5-Tab Bottom Dock -->
-  <nav class="dock-nav">
-    <button class="dock-item active" data-tab="farm" onclick="switchTab('farm')">
-      <span class="d-ico">🏡</span>
-      <span>Farm</span>
-    </button>
-    <button class="dock-item" data-tab="shop" onclick="switchTab('shop')">
-      <span class="d-ico">🐄</span>
-      <span>Shop</span>
-    </button>
-    <button class="dock-item" data-tab="tasks" onclick="switchTab('tasks')">
-      <span class="d-ico">📋</span>
-      <span>Tasks</span>
-    </button>
-    <button class="dock-item" data-tab="invite" onclick="switchTab('invite')">
-      <span class="d-ico">🤝</span>
-      <span>Invite</span>
-    </button>
-    <button class="dock-item" data-tab="wallet" onclick="switchTab('wallet')">
-      <span class="d-ico">💼</span>
-      <span>Wallet</span>
-    </button>
+  <!-- 5 Bottom Tabs -->
+  <nav class="dock">
+    <button class="d-btn active" data-tab="farm" onclick="openTab('farm')"><span>🏡</span><span>Farm</span></button>
+    <button class="d-btn" data-tab="shop" onclick="openTab('shop')"><span>🐄</span><span>Shop</span></button>
+    <button class="d-btn" data-tab="tasks" onclick="openTab('tasks')"><span>📋</span><span>Tasks</span></button>
+    <button class="d-btn" data-tab="invite" onclick="openTab('invite')"><span>🤝</span><span>Invite</span></button>
+    <button class="d-btn" data-tab="wallet" onclick="openTab('wallet')"><span>💼</span><span>Wallet</span></button>
   </nav>
 
   <script>
     const API_BASE = "https://milk-cow.vinodkumarpursh.workers.dev";
+    // Set your Telegram numeric ID here so ONLY you see the Admin button
+    const OWNER_TELEGRAM_ID = "10001";
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
@@ -775,34 +540,40 @@
 
     const qs = new URLSearchParams(window.location.search);
     const devTgId = qs.get("dev_tg_id") || "10001";
-    let appData = null;
-    const qtyMap = {};
+    const qtyState = {};
+    let state = null;
 
-    const COW_EMOJIS = ["🐮", "🐂", "🦬", "🐄", "👑"];
+    const TABS = ["farm", "shop", "tasks", "invite", "wallet", "admin"];
 
-    function showToast(msg) {
+    function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
-      clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2700);
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => { el.style.display = "none"; }, 2600);
     }
 
-    function switchTab(tab) {
-      ["farm", "shop", "tasks", "invite", "wallet"].forEach((name) => {
-        document.getElementById("screen-" + name).classList.toggle("hidden", name !== tab);
+    function openTab(tab) {
+      if (tab === "admin" && !isOwner()) {
+        toast("Owner access only");
+        return;
+      }
+      TABS.forEach((t) => {
+        const el = document.getElementById("tab-" + t);
+        if (el) el.classList.toggle("hidden", t !== tab);
       });
-      document.querySelectorAll(".dock-item").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
+      document.querySelectorAll(".d-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function toggleAdmin() {
-      document.getElementById("admin-drawer").classList.toggle("hidden");
+    function isOwner() {
+      const currentId = String((state && state.user && state.user.telegram_id) || devTgId || "");
+      return Boolean(OWNER_TELEGRAM_ID) && currentId === String(OWNER_TELEGRAM_ID);
     }
 
-    async function apiCall(path, method = "GET", body = null, extraHeaders = {}) {
+    async function api(path, method = "GET", body = null, extraHeaders = {}) {
       const hasInit = Boolean(tg && tg.initData);
       const sep = path.includes("?") ? "&" : "?";
       const url = API_BASE + path + (!hasInit ? `${sep}dev_tg_id=${encodeURIComponent(devTgId)}` : "");
@@ -816,256 +587,205 @@
         },
         body: body ? JSON.stringify(body) : null,
       });
-
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
       return data;
     }
 
-    async function initApp() {
+    async function bootstrap() {
       try {
-        appData = await apiCall("/api/bootstrap");
+        state = await api("/api/bootstrap");
         render();
       } catch (err) {
-        showToast(err.message);
+        toast(err.message);
       }
     }
 
-    function getQty(cowId) {
-      return qtyMap[cowId] || 1;
-    }
-
-    function stepQty(cowId, delta) {
-      const next = Math.max(1, Math.min(50, getQty(cowId) + delta));
-      qtyMap[cowId] = next;
-      renderShop();
-    }
-
     function render() {
-      if (!appData) return;
-      const { user, settings, production } = appData;
+      if (!state) return;
+      const { user, settings, production } = state;
       const rate = Number(settings.milk_per_usdt || 1000);
 
-      document.getElementById("hdr-milk").textContent = Number(user.milk_balance || 0).toFixed(2);
-      document.getElementById("hdr-usdt").textContent = "$" + Number(user.usdt_balance || 0).toFixed(2);
+      // Owner-only Admin button visibility
+      document.getElementById("owner-admin-btn").classList.toggle("hidden", !isOwner());
 
-      document.getElementById("scene-daily-milk").textContent = Number(production.totalDailyMilk || 0).toFixed(0);
-      document.getElementById("wh-ready").textContent = Number(production.producibleMilk || 0).toFixed(2);
-      document.getElementById("wh-cap").textContent = Number(production.warehouseCapMilk || 0).toFixed(0);
+      document.getElementById("top-milk").textContent = Number(user.milk_balance || 0).toFixed(2);
+      document.getElementById("top-usdt").textContent = "$" + Number(user.usdt_balance || 0).toFixed(2);
+
+      const ready = Number(production.producibleMilk || 0);
+      const cap = Number(production.warehouseCapMilk || 0);
+      const pct = cap > 0 ? Math.min(100, Math.round((ready / cap) * 100)) : 0;
+
+      document.getElementById("wh-ready").textContent = ready.toFixed(2);
+      document.getElementById("wh-cap").textContent = cap.toFixed(0);
       document.getElementById("wh-rate").textContent = rate;
-
-      const capNum = Number(production.warehouseCapMilk || 0);
-      const readyNum = Number(production.producibleMilk || 0);
-      const pct = capNum > 0 ? Math.min(100, Math.round((readyNum / capNum) * 100)) : 0;
       document.getElementById("wh-bar").style.width = pct + "%";
-      document.getElementById("wh-status-txt").textContent = pct >= 100 && capNum > 0
-        ? "Warehouse Full (24h cap reached)"
-        : `Warehouse fill: ${pct}%`;
+      document.getElementById("wh-pct-txt").textContent = `${pct}% full`;
 
-      renderFarmCows();
-      renderShop();
-      renderTasks();
-      renderInvite();
-      renderWallet();
-    }
+      const cows = state.my_cows || [];
+      const activeCows = cows.filter((c) => c.status === "active");
+      document.getElementById("wh-cows").textContent = activeCows.length;
 
-    function renderFarmCows() {
-      const cows = appData.my_cows || [];
-      const active = cows.filter((c) => c.status === "active");
-      document.getElementById("active-cow-count").textContent = active.length;
+      document.getElementById("pasture").innerHTML = activeCows.length
+        ? activeCows.map((c) => `<span class="cow-tag">🐮 ${c.name} (+${c.daily_milk_rate}/d)</span>`).join("")
+        : `<span class="cow-tag">🌾 No active cows yet — tap + Buy</span>`;
 
-      document.getElementById("pasture-cows").innerHTML = active.length
-        ? active.map((c, idx) => `
-            <div class="pasture-cow">
-              <span>${COW_EMOJIS[idx % COW_EMOJIS.length]}</span>
-              <span>${c.name}</span>
-              <span style="color:#15803d;">+${c.daily_milk_rate}/d</span>
-            </div>
-          `).join("")
-        : `<div class="pasture-cow">🌾 No active cows yet — tap + Buy Cow to start</div>`;
-
-      document.getElementById("my-cows-list").innerHTML = cows.length
+      document.getElementById("my-cows").innerHTML = cows.length
         ? cows.map((c) => `
-            <div class="task-row">
-              <div>
-                <div style="font-size:14px;font-weight:900;">${c.name} <span class="r-pill">${String(c.status).toUpperCase()}</span></div>
-                <div class="section-sub">${c.daily_milk_rate} Milk/day • Expires: ${c.expires_at}</div>
+            <div class="item-card">
+              <div class="row">
+                <strong>${c.name}</strong>
+                <span class="tag">${String(c.status).toUpperCase()}</span>
               </div>
-              ${c.status === "expired" ? `<button class="g-btn btn-gold btn-xs" onclick="switchTab('shop')">Repurchase</button>` : ""}
+              <div class="sub" style="margin-top:4px;">${c.daily_milk_rate} Milk/day • Expires: ${c.expires_at}</div>
+              ${c.status === "expired" ? `<button class="btn b-gold b-xs" style="margin-top:8px;" onclick="openTab('shop')">Repurchase</button>` : ""}
             </div>
           `).join("")
-        : "No cows purchased yet. Visit Shop to buy!";
-    }
+        : "No cows purchased yet.";
 
-    function renderShop() {
-      const cows = appData.cow_types || [];
-      const rate = Number(appData.settings.milk_per_usdt || 1000);
-
-      document.getElementById("shop-cards").innerHTML = cows.map((c, idx) => {
-        const qty = getQty(c.id);
-        const dailyMilkOne = Number(((c.price_usdt * (c.daily_return_pct / 100)) * rate).toFixed(0));
-        const dailyUsdtOne = Number((c.price_usdt * (c.daily_return_pct / 100)).toFixed(2));
-        const totalCost = (Number(c.price_usdt) * qty).toFixed(2);
-        const tierClass = `tier-${(idx % 5) + 1}`;
-        const emoji = COW_EMOJIS[idx % COW_EMOJIS.length];
-
+      // Shop
+      document.getElementById("shop-list").innerHTML = (state.cow_types || []).map((c) => {
+        const q = qtyState[c.id] || 1;
+        const dailyMilk = Math.round(c.price_usdt * (c.daily_return_pct / 100) * rate) * q;
+        const total = (Number(c.price_usdt) * q).toFixed(2);
         return `
-          <div class="cow-card">
-            <div class="cow-card-top">
-              <div class="cow-avatar ${tierClass}">${emoji}</div>
-              <div style="flex:1;min-width:0;">
-                <div class="row">
-                  <div style="font-size:16px;font-weight:900;">${c.name}</div>
-                  <span class="r-pill">${c.lifespan_days} Days</span>
-                </div>
-                <div class="rate-pills">
-                  <span class="r-pill">🥛 ${dailyMilkOne * qty} Milk/day</span>
-                  <span class="r-pill">💵 $${(dailyUsdtOne * qty).toFixed(2)}/day</span>
-                  <span class="r-pill">📈 ${c.daily_return_pct}% Daily</span>
-                </div>
-                <div class="row" style="margin-top:8px;">
-                  <div class="qty-stepper" style="margin-top:0;">
-                    <button class="qty-btn" onclick="stepQty(${c.id}, -1)">−</button>
-                    <span class="qty-val">${qty}</span>
-                    <button class="qty-btn" onclick="stepQty(${c.id}, 1)">+</button>
-                  </div>
-                  <button class="g-btn btn-green btn-sm" onclick="buyCow(${c.id}, ${qty})">
-                    Buy • $${totalCost}
-                  </button>
-                </div>
+          <div class="card">
+            <div class="row">
+              <div>
+                <div class="title">${c.name} — $${Number(c.price_usdt).toFixed(2)}</div>
+                <div class="sub">${c.lifespan_days} Days Age • ${c.daily_return_pct}% Daily</div>
               </div>
+              <button class="btn b-green b-sm" onclick="buyCow(${c.id}, ${q})">Buy $${total}</button>
+            </div>
+            <div class="tags">
+              <span class="tag">🥛 ${dailyMilk} Milk/day</span>
+              <span class="tag">Qty: ${q}</span>
+              <button class="btn b-gold b-xs" onclick="setQty(${c.id}, -1)">-</button>
+              <button class="btn b-gold b-xs" onclick="setQty(${c.id}, 1)">+</button>
             </div>
           </div>
         `;
       }).join("");
-    }
 
-    function renderTasks() {
-      const tasks = appData.tasks || [];
-      const claimed = new Set(appData.claimed_task_ids || []);
-
-      document.getElementById("tasks-container").innerHTML = tasks.length
+      // Tasks
+      const claimed = new Set(state.claimed_task_ids || []);
+      const tasks = state.tasks || [];
+      document.getElementById("tasks-list").innerHTML = tasks.length
         ? tasks.map((t) => {
             const done = claimed.has(t.id);
-            const currBadge = String(t.reward_currency).toUpperCase() === "USDT" ? "💵" : "🥛";
             return `
-              <div class="task-row">
-                <div style="min-width:0;">
-                  <div style="font-size:14px;font-weight:900;">${t.title}</div>
-                  <div class="section-sub">${currBadge} +${t.reward_amount} ${String(t.reward_currency).toUpperCase()}</div>
-                </div>
-                <div style="display:flex;gap:6px;flex-shrink:0;">
-                  ${t.action_url ? `<a class="g-btn btn-blue btn-xs" style="text-decoration:none;" href="${t.action_url}" target="_blank" rel="noopener">Open</a>` : ""}
-                  <button class="g-btn ${done ? "btn-gold" : "btn-green"} btn-xs" ${done ? "disabled" : ""} onclick="claimTask(${t.id})">
+              <div class="item-card">
+                <div class="row">
+                  <div>
+                    <div style="font-size:13.5px;font-weight:900;">${t.title}</div>
+                    <div class="sub">+${t.reward_amount} ${String(t.reward_currency).toUpperCase()}</div>
+                  </div>
+                  <button class="btn ${done ? "b-gold" : "b-green"} b-xs" ${done ? "disabled" : ""} onclick="claimTask(${t.id})">
                     ${done ? "Claimed" : "Claim"}
                   </button>
                 </div>
               </div>
             `;
           }).join("")
-        : "No active tasks right now.";
-    }
+        : "No active tasks.";
 
-    function renderInvite() {
-      const ref = appData.referral || { total_invites: 0, levels: [] };
-      const levels = ref.levels || [];
-      document.getElementById("stat-invites").textContent = ref.total_invites;
+      // Invite
+      const ref = state.referral || { total_invites: 0, levels: [] };
+      document.getElementById("ref-total").textContent = ref.total_invites;
+      const lvls = ref.levels || [];
+      document.getElementById("ref-levels").innerHTML = (lvls.length ? lvls.slice(0, 3) : [
+        { level: 1, commission_pct: 5 },
+        { level: 2, commission_pct: 2 },
+        { level: 3, commission_pct: 1 },
+      ]).map((l) => `
+        <div class="lvl-card">
+          <div class="lvl-num">${l.commission_pct}%</div>
+          <div style="font-size:11px;font-weight:800;">Level ${l.level}</div>
+          <div class="sub" style="font-size:10px;">USDT only</div>
+        </div>
+      `).join("");
 
-      document.getElementById("ref-levels-grid").innerHTML = levels.length
-        ? levels.slice(0, 3).map((l, i) => `
-            <div class="lvl-box lvl-${(i % 3) + 1}">
-              <div class="lvl-pct">${l.commission_pct}%</div>
-              <div class="lvl-lbl">Level ${l.level}</div>
-              <div class="section-sub" style="font-size:10px;">USDT only</div>
-            </div>
-          `).join("")
-        : `
-          <div class="lvl-box lvl-1"><div class="lvl-pct">5%</div><div class="lvl-lbl">Level 1</div><div class="section-sub" style="font-size:10px;">USDT only</div></div>
-          <div class="lvl-box lvl-2"><div class="lvl-pct">2%</div><div class="lvl-lbl">Level 2</div><div class="section-sub" style="font-size:10px;">USDT only</div></div>
-          <div class="lvl-box lvl-3"><div class="lvl-pct">1%</div><div class="lvl-lbl">Level 3</div><div class="section-sub" style="font-size:10px;">USDT only</div></div>
-        `;
+      const botName = (tg && tg.initDataUnsafe && tg.initDataUnsafe.receiver && tg.initDataUnsafe.receiver.username) || "YourFarmBot";
+      document.getElementById("ref-link").textContent = `https://t.me/${botName}?start=${user.telegram_id}`;
 
-      const botUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.receiver && tg.initDataUnsafe.receiver.username) || "YourFarmBot";
-      document.getElementById("ref-link-text").textContent = `https://t.me/${botUser}?start=${appData.user.telegram_id}`;
-    }
-
-    function renderWallet() {
-      const { user, settings, deposit_info } = appData;
-      document.getElementById("wallet-swap-rate").textContent = settings.milk_per_usdt;
-      document.getElementById("wallet-milk-bal").textContent = Number(user.milk_balance || 0).toFixed(2);
-      document.getElementById("dep-wallet").textContent = deposit_info.master_wallet || "Configure MASTER_TON_WALLET";
-      document.getElementById("dep-memo").textContent = deposit_info.memo;
+      // Wallet
+      document.getElementById("sw-rate").textContent = rate;
+      document.getElementById("sw-bal").textContent = Number(user.milk_balance || 0).toFixed(2);
+      document.getElementById("dep-wallet").textContent = (state.deposit_info && state.deposit_info.master_wallet) || "Not configured";
+      document.getElementById("dep-memo").textContent = (state.deposit_info && state.deposit_info.memo) || user.telegram_id;
       document.getElementById("wd-bal").textContent = "$" + Number(user.usdt_balance || 0).toFixed(2);
       document.getElementById("wd-min").textContent = settings.min_withdraw_usdt;
-      previewSwap();
+      calcSwapPreview();
     }
 
-    function previewSwap() {
-      const rate = Number((appData && appData.settings && appData.settings.milk_per_usdt) || 1000);
-      const amt = Number(document.getElementById("swap-amt").value || 0);
-      const out = amt >= rate ? (amt / rate).toFixed(4) : "0.0000";
-      document.getElementById("swap-preview").textContent = `You will receive: $${out} USDT`;
+    function setQty(id, d) {
+      qtyState[id] = Math.max(1, Math.min(50, (qtyState[id] || 1) + d));
+      render();
+    }
+
+    function calcSwapPreview() {
+      const rate = Number((state && state.settings && state.settings.milk_per_usdt) || 1000);
+      const amt = Number(document.getElementById("sw-input").value || 0);
+      document.getElementById("sw-prev").textContent = `Receive: $${amt >= rate ? (amt / rate).toFixed(4) : "0.0000"} USDT`;
     }
 
     async function collectMilk() {
       try {
-        const res = await apiCall("/api/collect", "POST");
-        showToast(`Collected ${res.collected_milk} Milk!`);
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        const r = await api("/api/collect", "POST");
+        toast(`Collected ${r.collected_milk} Milk!`);
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    async function buyCow(cowTypeId, qty) {
+    async function buyCow(cow_type_id, qty) {
       try {
-        await apiCall("/api/buy-cow", "POST", { cow_type_id: cowTypeId, qty });
-        showToast(`Purchased ${qty} cow(s) for 15 days!`);
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        await api("/api/buy-cow", "POST", { cow_type_id, qty });
+        toast("Cow purchased for 15 days!");
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    async function doSwap() {
+    async function swapMilk() {
       try {
-        const milk_amount = Number(document.getElementById("swap-amt").value);
-        const res = await apiCall("/api/swap", "POST", { milk_amount });
-        showToast(`Swapped ${res.swapped_milk} Milk -> $${res.received_usdt} USDT`);
-        document.getElementById("swap-amt").value = "";
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        const milk_amount = Number(document.getElementById("sw-input").value);
+        const r = await api("/api/swap", "POST", { milk_amount });
+        toast(`Swapped ${r.swapped_milk} Milk -> $${r.received_usdt}`);
+        document.getElementById("sw-input").value = "";
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    async function claimTask(taskId) {
+    async function claimTask(task_id) {
       try {
-        const res = await apiCall("/api/claim-task", "POST", { task_id: taskId });
-        showToast(`Claimed +${res.reward_amount} ${String(res.reward_currency).toUpperCase()}`);
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        const r = await api("/api/claim-task", "POST", { task_id });
+        toast(`+${r.reward_amount} ${String(r.reward_currency).toUpperCase()}`);
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    async function doWithdraw() {
+    async function withdrawUsdt() {
       try {
         const wallet_address = document.getElementById("wd-addr").value.trim();
         const amount_usdt = Number(document.getElementById("wd-amt").value);
-        await apiCall("/api/withdraw", "POST", { wallet_address, amount_usdt });
-        showToast("Withdraw request submitted!");
+        await api("/api/withdraw", "POST", { wallet_address, amount_usdt });
+        toast("Withdraw request submitted!");
         document.getElementById("wd-amt").value = "";
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    function copyTextValue(text, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      showToast(msg);
+    function copyVal(id, msg) {
+      const txt = document.getElementById(id).textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      toast(msg);
     }
 
-    function shareInvite() {
-      const link = document.getElementById("ref-link-text").textContent;
+    function shareLink() {
+      const link = document.getElementById("ref-link").textContent;
       if (tg && tg.openTelegramLink) {
-        const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Join Moo Valley and earn Milk & USDT!")}`;
-        tg.openTelegramLink(shareUrl);
+        tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}`);
       } else {
-        copyTextValue(link, "Invite link copied!");
+        copyVal("ref-link", "Invite link copied!");
       }
     }
 
@@ -1074,1243 +794,102 @@
       return { "x-admin-secret": document.getElementById("adm-secret").value.trim() };
     }
 
-    async function admSaveSettings() {
+    async function admCreditUsdt() {
       try {
-        await apiCall("/admin/settings", "POST", {
-          milk_per_usdt: Number(document.getElementById("adm-rate").value) || null,
-          warehouse_cap_hours: Number(document.getElementById("adm-cap").value) || null,
-          min_withdraw_usdt: Number(document.getElementById("adm-minwd").value) || null,
-        }, admHdr());
-        showToast("Settings saved!");
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        const telegram_id = document.getElementById("adm-cred-tg").value.trim();
+        const amount_usdt = Number(document.getElementById("adm-cred-amt").value);
+        await api("/admin/credit-usdt", "POST", { telegram_id, amount_usdt }, admHdr());
+        toast(`Credited ${amount_usdt} USDT to ${telegram_id}`);
+        document.getElementById("adm-cred-amt").value = "";
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    async function admSaveCow() {
+    async function admBanUser(is_banned) {
       try {
-        await apiCall("/admin/cow", "POST", {
-          id: Number(document.getElementById("adm-cow-id").value),
-          price_usdt: Number(document.getElementById("adm-cow-price").value) || null,
-          lifespan_days: Number(document.getElementById("adm-cow-days").value) || null,
-        }, admHdr());
-        showToast("Cow tier updated!");
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    async function admAddTask() {
-      try {
-        await apiCall("/admin/task", "POST", {
-          title: document.getElementById("adm-task-title").value.trim(),
-          reward_currency: document.getElementById("adm-task-curr").value,
-          reward_amount: Number(document.getElementById("adm-task-amt").value),
-        }, admHdr());
-        showToast("Task created!");
-        document.getElementById("adm-task-title").value = "";
-        document.getElementById("adm-task-amt").value = "";
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    async function admSyncDeposits() {
-      try {
-        const res = await apiCall("/admin/sync-deposits", "POST", {}, admHdr());
-        showToast("TON Sync Credited: " + ((res.result && res.result.credited) || 0));
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    async function admLoadWithdrawals() {
-      try {
-        const res = await apiCall("/admin/withdrawals", "GET", null, admHdr());
-        const list = res.withdrawals || [];
-        document.getElementById("adm-wd-output").innerHTML = list.length
-          ? list.map((w) => `
-              <div class="task-row" style="margin-top:6px;">
-                <div>
-                  <div><strong>#${w.id}</strong> • TG:${w.telegram_id} • <strong>$${w.amount_usdt}</strong> (${w.status})</div>
-                  <div class="section-sub">${w.wallet_address}</div>
-                </div>
-                ${w.status === "pending" ? `
-                  <div style="display:flex;gap:4px;">
-                    <button class="g-btn btn-green btn-xs" onclick="admWdAction(${w.id}, 'approve')">Approve</button>
-                    <button class="g-btn btn-red btn-xs" onclick="admWdAction(${w.id}, 'reject')">Reject</button>
-                  </div>
-                ` : ""}
-              </div>
-            `).join("")
-          : "No withdrawals yet.";
-      } catch (err) { showToast(err.message); }
-    }
-
-    async function admWdAction(id, action) {
-      try {
-        await apiCall("/admin/withdraw/action", "POST", { id, action }, admHdr());
-        showToast(`Withdrawal ${action}d!`);
-        await admLoadWithdrawals();
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    initApp();
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Moo Valley — Milk & USDT Farm</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --sky-top: #49b6ff;
-      --sky-mid: #9be0ff;
-      --meadow-light: #7ed957;
-      --meadow-mid: #5cb833;
-      --meadow-dark: #428f22;
-      --cream: #fff9eb;
-      --cream-deep: #f5e6c4;
-      --cream-border: #d8b474;
-      --cream-shadow: #b88c4a;
-      --ink: #2b1d0e;
-      --muted: #6f563d;
-      --green: #37c853;
-      --green-top: #5be274;
-      --green-bot: #1e9635;
-      --blue: #3888ff;
-      --blue-top: #63a4ff;
-      --blue-bot: #1d5fd1;
-      --gold: #ffae19;
-      --gold-top: #ffd059;
-      --gold-bot: #d97e00;
-      --red: #ef4444;
-      --red-bot: #b91c1c;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      min-height: 100vh;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 22%),
-        radial-gradient(circle at 78% 8%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 26%),
-        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 26%, var(--meadow-light) 26%, var(--meadow-mid) 68%, var(--meadow-dark) 100%);
-      padding-bottom: 92px;
-      overflow-x: hidden;
-    }
-
-    .shell {
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 10px 12px 16px;
-    }
-
-    /* Top Balances Bar (Milk & USDT only) */
-    .top-balances {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .bal-box {
-      background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 4px 0 var(--cream-shadow), 0 6px 14px rgba(24, 52, 12, 0.22);
-      border-radius: 16px;
-      padding: 7px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .bal-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-
-    .icon-orb {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      flex-shrink: 0;
-      border: 2px solid rgba(255,255,255,0.85);
-      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2), 0 2px 5px rgba(0,0,0,0.18);
-    }
-    .orb-milk { background: linear-gradient(180deg, #ffffff 0%, #cceeff 100%); }
-    .orb-usdt { background: linear-gradient(180deg, #4cd9a8 0%, #169c6e 100%); color: #fff; font-weight: 900; font-size: 15px; }
-
-    .bal-tag { font-size: 10px; font-weight: 900; letter-spacing: 0.5px; color: var(--muted); text-transform: uppercase; }
-    .bal-num { font-size: 15px; font-weight: 900; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Chunky 3D Gloss Buttons */
-    .g-btn {
-      position: relative;
-      border: none;
-      border-radius: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      color: #fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-      transition: transform 0.08s ease, filter 0.12s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      user-select: none;
-    }
-    .g-btn::after {
-      content: "";
-      position: absolute;
-      top: 2px; left: 6%; right: 6%;
-      height: 42%;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0.04));
-      pointer-events: none;
-    }
-    .g-btn:active { transform: translateY(3px); }
-    .g-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-
-    .btn-green {
-      background: linear-gradient(180deg, var(--green-top) 0%, var(--green) 48%, var(--green-bot) 100%);
-      box-shadow: 0 4px 0 #146b25, 0 6px 12px rgba(0,0,0,0.2);
-    }
-    .btn-blue {
-      background: linear-gradient(180deg, var(--blue-top) 0%, var(--blue) 48%, var(--blue-bot) 100%);
-      box-shadow: 0 4px 0 #134194, 0 6px 12px rgba(0,0,0,0.2);
-    }
-    .btn-gold {
-      background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold) 50%, var(--gold-bot) 100%);
-      box-shadow: 0 4px 0 #9c5800, 0 6px 12px rgba(0,0,0,0.2);
-      color: #2b1a00;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.45);
-    }
-    .btn-red {
-      background: linear-gradient(180deg, #ff7070 0%, var(--red) 50%, var(--red-bot) 100%);
-      box-shadow: 0 4px 0 #7f1212, 0 6px 12px rgba(0,0,0,0.2);
-    }
-
-    .btn-xs { padding: 6px 10px; font-size: 11px; border-radius: 10px; }
-    .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 12px; }
-    .btn-lg { width: 100%; padding: 13px 16px; font-size: 15px; border-radius: 16px; }
-
-    /* Cream Parchment Cards */
-    .p-card {
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream) 75%, var(--cream-deep) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 5px 0 var(--cream-shadow), 0 8px 18px rgba(18, 42, 8, 0.25);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .banner-strip {
-      background: linear-gradient(180deg, #ffd257 0%, #f59e0b 100%);
-      border: 2.5px solid #d97706;
-      box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(0,0,0,0.22);
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      color: #2c1804;
-    }
-
-    .section-hd {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .section-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    /* Farm Scene Visual */
-    .farm-scene {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 3px solid #38761d;
-      box-shadow: 0 6px 0 #234d11, 0 10px 20px rgba(0,0,0,0.28);
-      margin-bottom: 12px;
-      background: linear-gradient(180deg, #69c7ff 0%, #bdeaff 42%, #82e05b 42%, #59b330 100%);
-    }
-
-    .scene-top {
-      padding: 12px 12px 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .farm-badge {
-      background: rgba(255, 249, 235, 0.94);
-      border: 2px solid var(--cream-border);
-      border-radius: 14px;
-      padding: 7px 11px;
-      box-shadow: 0 3px 0 var(--cream-shadow);
-    }
-
-    .barn-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 14px 8px;
-      gap: 10px;
-    }
-
-    .barn-art {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.25);
-      backdrop-filter: blur(2px);
-      border: 2px solid rgba(255,255,255,0.55);
-      border-radius: 16px;
-      padding: 8px 12px;
-    }
-
-    .fence-line {
-      height: 14px;
-      background: repeating-linear-gradient(
-        90deg,
-        #d99b52 0px,
-        #d99b52 14px,
-        transparent 14px,
-        transparent 24px
-      );
-      border-top: 3px solid #a86c28;
-      border-bottom: 3px solid #a86c28;
-      background-color: rgba(168, 108, 40, 0.25);
-    }
-
-    .pasture {
-      padding: 10px 12px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-height: 76px;
-      align-items: center;
-    }
-
-    .pasture-cow {
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream-deep) 100%);
-      border: 2px solid var(--cream-border);
-      box-shadow: 0 3px 0 var(--cream-shadow);
-      border-radius: 14px;
-      padding: 6px 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      animation: bob 2.6s ease-in-out infinite;
-    }
-    .pasture-cow:nth-child(2n) { animation-delay: 0.7s; }
-
-    @keyframes bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    /* Warehouse Collect Bar */
-    .warehouse-bar {
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 5px 0 var(--cream-shadow), 0 8px 18px rgba(0,0,0,0.22);
-      border-radius: 20px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .cap-track {
-      height: 12px;
-      background: #e9d5ae;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1.5px solid var(--cream-border);
-      margin: 8px 0 10px;
-    }
-    .cap-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #4ade80, #16a34a);
-      transition: width 0.35s ease;
-    }
-
-    /* Cow Shop Cards (5 Varieties) */
-    .cow-card {
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream) 75%, var(--cream-deep) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 5px 0 var(--cream-shadow), 0 8px 16px rgba(0,0,0,0.2);
-      border-radius: 20px;
-      padding: 12px;
-      margin-bottom: 12px;
-      position: relative;
-    }
-
-    .cow-card-top {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .cow-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      flex-shrink: 0;
-      border: 2.5px solid #fff;
-      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.18);
-    }
-    .tier-1 { background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%); }
-    .tier-2 { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); }
-    .tier-3 { background: linear-gradient(180deg, #fb923c 0%, #c2410c 100%); }
-    .tier-4 { background: linear-gradient(180deg, #f87171 0%, #b91c1c 100%); }
-    .tier-5 { background: linear-gradient(180deg, #c084fc 0%, #7e22ce 100%); }
-
-    .rate-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .r-pill {
-      background: #efe0bf;
-      border: 1.5px solid var(--cream-border);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .qty-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #f3e4c3;
-      border: 2px solid var(--cream-border);
-      border-radius: 12px;
-      padding: 4px 8px;
-      margin-top: 10px;
-    }
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1.5px solid var(--cream-border);
-      background: #fffdf8;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .qty-val { min-width: 22px; text-align: center; font-weight: 900; font-size: 14px; }
-
-    /* Tasks & Referral Levels */
-    .task-row {
-      background: #fffdf8;
-      border: 2px solid var(--cream-border);
-      box-shadow: 0 3px 0 var(--cream-shadow);
-      border-radius: 16px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .lvl-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 10px 0 12px;
-    }
-    .lvl-box {
-      border-radius: 16px;
-      padding: 10px 6px;
-      text-align: center;
-      border: 2px solid rgba(0,0,0,0.14);
-      box-shadow: 0 4px 0 rgba(0,0,0,0.14);
-    }
-    .lvl-1 { background: linear-gradient(180deg, #fff6df 0%, #f3dfb3 100%); }
-    .lvl-2 { background: linear-gradient(180deg, #dff3ff 0%, #b7e2ff 100%); }
-    .lvl-3 { background: linear-gradient(180deg, #e1ffe9 0%, #b5f5c5 100%); }
-    .lvl-pct { font-size: 20px; font-weight: 900; color: #15803d; }
-    .lvl-lbl { font-size: 11px; font-weight: 800; color: var(--ink); margin-top: 2px; }
-
-    /* Inputs & Copy Boxes */
-    .field-input, .field-select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 14px;
-      border: 2px solid var(--cream-border);
-      background: #fffdf9;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 6px;
-      margin-bottom: 8px;
-      outline: none;
-    }
-    .field-input:focus { border-color: var(--blue); }
-
-    .copy-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #f5ebd4;
-      border: 2px solid var(--cream-border);
-      border-radius: 14px;
-      padding: 8px 10px;
-      margin: 6px 0 10px;
-    }
-    .copy-text {
-      flex: 1;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--ink);
-      word-break: break-all;
-    }
-
-    /* Bottom Dock Navigation (5 Tabs Matching Reference) */
-    .dock-nav {
-      position: fixed;
-      left: 50%;
-      bottom: 8px;
-      transform: translateX(-50%);
-      width: calc(100% - 16px);
-      max-width: 444px;
-      background: linear-gradient(180deg, #fffdf8 0%, var(--cream-deep) 100%);
-      border: 2.5px solid var(--cream-border);
-      box-shadow: 0 5px 0 var(--cream-shadow), 0 10px 24px rgba(0,0,0,0.32);
-      border-radius: 22px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      z-index: 60;
-    }
-
-    .dock-item {
-      border: none;
-      background: transparent;
-      border-radius: 16px;
-      padding: 6px 2px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      color: var(--muted);
-      font-size: 10.5px;
-      font-weight: 800;
-      transition: all 0.14s ease;
-    }
-    .dock-item .d-ico { font-size: 19px; line-height: 1.05; }
-    .dock-item.active {
-      background: linear-gradient(180deg, var(--green-top) 0%, var(--green) 55%, var(--green-bot) 100%);
-      color: #fff;
-      box-shadow: 0 3px 0 #146b25;
-      transform: translateY(-2px);
-    }
-
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .hidden { display: none !important; }
-
-    .toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(24, 24, 27, 0.95);
-      color: #fff;
-      border: 1.5px solid rgba(255,255,255,0.22);
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 800;
-      z-index: 120;
-      display: none;
-      max-width: 90%;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
-    }
-  </style>
-</head>
-<body>
-  <div id="toast" class="toast"></div>
-
-  <div class="shell">
-    <!-- Top Balances: ONLY Milk & USDT -->
-    <div class="top-balances">
-      <div class="bal-box">
-        <div class="bal-left">
-          <div class="icon-orb orb-milk">🥛</div>
-          <div>
-            <div class="bal-tag">Milk</div>
-            <div id="hdr-milk" class="bal-num">0.00</div>
-          </div>
-        </div>
-        <button class="g-btn btn-green btn-xs" onclick="switchTab('wallet')">Swap</button>
-      </div>
-
-      <div class="bal-box">
-        <div class="bal-left">
-          <div class="icon-orb orb-usdt">$</div>
-          <div>
-            <div class="bal-tag">USDT</div>
-            <div id="hdr-usdt" class="bal-num">$0.00</div>
-          </div>
-        </div>
-        <button class="g-btn btn-blue btn-xs" onclick="switchTab('wallet')">Wallet</button>
-      </div>
-    </div>
-
-    <!-- SCREEN 1: FARM -->
-    <section id="screen-farm">
-      <div class="farm-scene">
-        <div class="scene-top">
-          <div class="farm-badge">
-            <div style="font-size:15px;font-weight:900;">🏡 Moo Valley</div>
-            <div style="font-size:11px;font-weight:700;color:var(--muted);">15-Day Age • 10% Daily • 24h Cap</div>
-          </div>
-          <button class="g-btn btn-gold btn-sm" onclick="toggleAdmin()">⚙️ Admin</button>
-        </div>
-
-        <div class="barn-row">
-          <div class="barn-art">
-            <span style="font-size:34px;">🏚️</span>
-            <div>
-              <div style="font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.45);">Dairy Barn & Tank</div>
-              <div style="font-size:11px;font-weight:800;color:#fef08a;text-shadow:0 1px 2px rgba(0,0,0,0.45);">
-                Daily Output: <span id="scene-daily-milk">0</span> Milk/d
-              </div>
-            </div>
-          </div>
-          <button class="g-btn btn-green btn-sm" onclick="switchTab('shop')">+ Buy Cow</button>
-        </div>
-
-        <div class="fence-line"></div>
-
-        <div id="pasture-cows" class="pasture">
-          <div class="pasture-cow">🐄 Loading pasture...</div>
-        </div>
-      </div>
-
-      <!-- Warehouse & Collect Card -->
-      <div class="warehouse-bar">
-        <div class="row">
-          <div>
-            <div class="section-hd">Warehouse: <span id="wh-ready">0</span> Milk</div>
-            <div class="section-sub">24h Cap: <strong id="wh-cap">0</strong> Milk • Swap: <strong id="wh-rate">1000</strong> Milk = $1</div>
-          </div>
-          <button id="btn-collect" class="g-btn btn-green btn-sm" onclick="collectMilk()">🪣 Collect</button>
-        </div>
-        <div class="cap-track">
-          <div id="wh-bar" class="cap-fill"></div>
-        </div>
-        <div class="row section-sub">
-          <span id="wh-status-txt">Ready to collect</span>
-          <span>Active Cows: <strong id="active-cow-count">0</strong></span>
-        </div>
-      </div>
-
-      <!-- My Cows List (15-Day Expiry & Repurchase) -->
-      <div class="p-card">
-        <div class="section-hd" style="margin-bottom:8px;">My Cows (15-Day Lifecycle)</div>
-        <div id="my-cows-list" class="section-sub">No cows yet. Visit Shop to buy!</div>
-      </div>
-    </section>
-
-    <!-- SCREEN 2: COW SHOP (5 Varieties: $5, $10, $25, $35, $50) -->
-    <section id="screen-shop" class="hidden">
-      <div class="banner-strip">
-        <div>
-          <div style="font-size:16px;font-weight:900;">🐄 Cow Shop</div>
-          <div style="font-size:12px;font-weight:700;">15 Days Age • 10% Daily • Repurchase after expiry</div>
-        </div>
-        <span style="font-size:28px;">🌾</span>
-      </div>
-      <div id="shop-cards"></div>
-    </section>
-
-    <!-- SCREEN 3: TASKS -->
-    <section id="screen-tasks" class="hidden">
-      <div class="banner-strip">
-        <div>
-          <div style="font-size:16px;font-weight:900;">📋 Tasks & Missions</div>
-          <div style="font-size:12px;font-weight:700;">Complete tasks for instant Milk or USDT rewards</div>
-        </div>
-        <span style="font-size:28px;">🎯</span>
-      </div>
-      <div class="p-card">
-        <div id="tasks-container" class="section-sub">Loading tasks...</div>
-      </div>
-    </section>
-
-    <!-- SCREEN 4: INVITE / CO-OP (USDT Commission Only) -->
-    <section id="screen-invite" class="hidden">
-      <div class="banner-strip">
-        <div>
-          <div style="font-size:16px;font-weight:900;">🤝 Invite & Earn USDT</div>
-          <div style="font-size:12px;font-weight:700;">Multi-level commissions paid ONLY in USDT</div>
-        </div>
-        <span style="font-size:28px;">💵</span>
-      </div>
-
-      <div class="p-card">
-        <div class="section-hd">Your Referral Link</div>
-        <div class="section-sub">Share with friends — earn USDT commissions automatically.</div>
-
-        <div id="ref-levels-grid" class="lvl-grid"></div>
-
-        <div class="copy-box">
-          <div id="ref-link-text" class="copy-text">Loading link...</div>
-          <button class="g-btn btn-gold btn-xs" onclick="copyTextValue(document.getElementById('ref-link-text').textContent, 'Invite link copied!')">Copy</button>
-        </div>
-
-        <button class="g-btn btn-green btn-lg" onclick="shareInvite()">📤 Invite Friends</button>
-
-        <div class="grid-2" style="margin-top:12px;">
-          <div class="lvl-box lvl-1">
-            <div id="stat-invites" style="font-size:18px;font-weight:900;">0</div>
-            <div class="lvl-lbl">Direct Invites</div>
-          </div>
-          <div class="lvl-box lvl-3">
-            <div style="font-size:18px;font-weight:900;">USDT</div>
-            <div class="lvl-lbl">Payout Currency</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 5: WALLET (Swap + Auto TON Deposit w/ Memo + Manual Withdraw) -->
-    <section id="screen-wallet" class="hidden">
-      <div class="banner-strip">
-        <div>
-          <div style="font-size:16px;font-weight:900;">💼 USDT & Milk Wallet</div>
-          <div style="font-size:12px;font-weight:700;">Swap Milk • Auto TON Deposit • Manual Withdraw</div>
-        </div>
-        <span style="font-size:28px;">💎</span>
-      </div>
-
-      <!-- Swap Milk -> USDT -->
-      <div class="p-card">
-        <div class="section-hd">🥛➡️💵 Swap Milk to USDT</div>
-        <div class="section-sub">
-          Rate: <strong id="wallet-swap-rate">1000</strong> Milk = <strong>1 USDT</strong> • Balance: <strong id="wallet-milk-bal">0.00</strong> Milk
-        </div>
-        <input id="swap-amt" type="number" class="field-input" placeholder="Enter Milk (e.g. 1000)" oninput="previewSwap()" />
-        <div id="swap-preview" class="section-sub" style="margin-bottom:8px;">You will receive: $0.00 USDT</div>
-        <button class="g-btn btn-gold btn-lg" onclick="doSwap()">🔄 Swap to USDT</button>
-      </div>
-
-      <!-- Automatic TON USDT Deposit with Memo -->
-      <div class="p-card">
-        <div class="section-hd">⬇️ Automatic USDT Deposit (TON)</div>
-        <div class="section-sub">Send USDT (TON Jetton) to master wallet with your Telegram ID as Memo/Comment:</div>
-
-        <div class="section-sub" style="margin-top:8px;font-weight:800;color:var(--ink);">Master TON Wallet</div>
-        <div class="copy-box">
-          <div id="dep-wallet" class="copy-text">-</div>
-          <button class="g-btn btn-blue btn-xs" onclick="copyTextValue(document.getElementById('dep-wallet').textContent, 'TON wallet copied!')">Copy</button>
-        </div>
-
-        <div class="section-sub" style="font-weight:800;color:var(--ink);">Memo / Comment (Telegram ID)</div>
-        <div class="copy-box">
-          <div id="dep-memo" class="copy-text">-</div>
-          <button class="g-btn btn-green btn-xs" onclick="copyTextValue(document.getElementById('dep-memo').textContent, 'Memo copied!')">Copy</button>
-        </div>
-      </div>
-
-      <!-- Manual Withdraw Request -->
-      <div class="p-card">
-        <div class="section-hd">⬆️ Manual USDT Withdraw</div>
-        <div class="section-sub">
-          Available: <strong id="wd-bal">$0.00</strong> • Min Withdraw: <strong id="wd-min">10</strong> USDT
-        </div>
-        <input id="wd-addr" type="text" class="field-input" placeholder="Enter your USDT / TON wallet address" />
-        <input id="wd-amt" type="number" step="0.01" class="field-input" placeholder="Amount in USDT" />
-        <button class="g-btn btn-blue btn-lg" onclick="doWithdraw()">Request Withdrawal</button>
-      </div>
-    </section>
-
-    <!-- ADMIN CONTROL DRAWER -->
-    <section id="admin-drawer" class="p-card hidden" style="border-color:#92400e;background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%);">
-      <div class="row" style="margin-bottom:8px;">
-        <div class="section-hd">🛡️ Admin Panel</div>
-        <button class="g-btn btn-red btn-xs" onclick="toggleAdmin()">✕ Close</button>
-      </div>
-      <input id="adm-secret" type="password" class="field-input" placeholder="Enter ADMIN_SECRET" />
-
-      <div class="section-sub" style="font-weight:900;color:var(--ink);margin-top:6px;">Global Settings</div>
-      <div class="grid-3">
-        <input id="adm-rate" type="number" class="field-input" placeholder="Milk/$1 (1000)" />
-        <input id="adm-cap" type="number" class="field-input" placeholder="Cap Hr (24)" />
-        <input id="adm-minwd" type="number" step="0.1" class="field-input" placeholder="Min WD" />
-      </div>
-      <button class="g-btn btn-green btn-sm" onclick="admSaveSettings()">Save Settings</button>
-
-      <div class="section-sub" style="font-weight:900;color:var(--ink);margin-top:12px;">Update Cow Tier (ID 1–5)</div>
-      <div class="grid-3">
-        <input id="adm-cow-id" type="number" class="field-input" placeholder="ID (1-5)" />
-        <input id="adm-cow-price" type="number" step="0.1" class="field-input" placeholder="Price $" />
-        <input id="adm-cow-days" type="number" class="field-input" placeholder="Days (15)" />
-      </div>
-      <button class="g-btn btn-blue btn-sm" onclick="admSaveCow()">Update Cow</button>
-
-      <div class="section-sub" style="font-weight:900;color:var(--ink);margin-top:12px;">Add New Task</div>
-      <input id="adm-task-title" type="text" class="field-input" placeholder="Task title (e.g. Join Channel)" />
-      <div class="grid-2">
-        <select id="adm-task-curr" class="field-select">
-          <option value="milk">Milk Reward</option>
-          <option value="usdt">USDT Reward</option>
-        </select>
-        <input id="adm-task-amt" type="number" step="0.01" class="field-input" placeholder="Reward amount" />
-      </div>
-      <button class="g-btn btn-gold btn-sm" onclick="admAddTask()">+ Add Task</button>
-
-      <div class="grid-2" style="margin-top:12px;">
-        <button class="g-btn btn-blue btn-sm" onclick="admLoadWithdrawals()">Withdrawals</button>
-        <button class="g-btn btn-green btn-sm" onclick="admSyncDeposits()">Sync TON</button>
-      </div>
-      <div id="adm-wd-output" class="section-sub" style="margin-top:8px;"></div>
-    </section>
-  </div>
-
-  <!-- 5-Tab Bottom Dock -->
-  <nav class="dock-nav">
-    <button class="dock-item active" data-tab="farm" onclick="switchTab('farm')">
-      <span class="d-ico">🏡</span>
-      <span>Farm</span>
-    </button>
-    <button class="dock-item" data-tab="shop" onclick="switchTab('shop')">
-      <span class="d-ico">🐄</span>
-      <span>Shop</span>
-    </button>
-    <button class="dock-item" data-tab="tasks" onclick="switchTab('tasks')">
-      <span class="d-ico">📋</span>
-      <span>Tasks</span>
-    </button>
-    <button class="dock-item" data-tab="invite" onclick="switchTab('invite')">
-      <span class="d-ico">🤝</span>
-      <span>Invite</span>
-    </button>
-    <button class="dock-item" data-tab="wallet" onclick="switchTab('wallet')">
-      <span class="d-ico">💼</span>
-      <span>Wallet</span>
-    </button>
-  </nav>
-
-  <script>
-    const API_BASE = "https://milk-cow.vinodkumarpursh.workers.dev";
-
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    const qs = new URLSearchParams(window.location.search);
-    const devTgId = qs.get("dev_tg_id") || "10001";
-    let appData = null;
-    const qtyMap = {};
-
-    const COW_EMOJIS = ["🐮", "🐂", "🦬", "🐄", "👑"];
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2700);
-    }
-
-    function switchTab(tab) {
-      ["farm", "shop", "tasks", "invite", "wallet"].forEach((name) => {
-        document.getElementById("screen-" + name).classList.toggle("hidden", name !== tab);
-      });
-      document.querySelectorAll(".dock-item").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function toggleAdmin() {
-      document.getElementById("admin-drawer").classList.toggle("hidden");
-    }
-
-    async function apiCall(path, method = "GET", body = null, extraHeaders = {}) {
-      const hasInit = Boolean(tg && tg.initData);
-      const sep = path.includes("?") ? "&" : "?";
-      const url = API_BASE + path + (!hasInit ? `${sep}dev_tg_id=${encodeURIComponent(devTgId)}` : "");
-
-      const res = await fetch(url, {
-        method,
-        headers: {
-          "Content-Type": "application/json",
-          "x-telegram-init-data": hasInit ? tg.initData : "",
-          ...extraHeaders,
-        },
-        body: body ? JSON.stringify(body) : null,
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      return data;
-    }
-
-    async function initApp() {
-      try {
-        appData = await apiCall("/api/bootstrap");
-        render();
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
-
-    function getQty(cowId) {
-      return qtyMap[cowId] || 1;
-    }
-
-    function stepQty(cowId, delta) {
-      const next = Math.max(1, Math.min(50, getQty(cowId) + delta));
-      qtyMap[cowId] = next;
-      renderShop();
-    }
-
-    function render() {
-      if (!appData) return;
-      const { user, settings, production } = appData;
-      const rate = Number(settings.milk_per_usdt || 1000);
-
-      document.getElementById("hdr-milk").textContent = Number(user.milk_balance || 0).toFixed(2);
-      document.getElementById("hdr-usdt").textContent = "$" + Number(user.usdt_balance || 0).toFixed(2);
-
-      document.getElementById("scene-daily-milk").textContent = Number(production.totalDailyMilk || 0).toFixed(0);
-      document.getElementById("wh-ready").textContent = Number(production.producibleMilk || 0).toFixed(2);
-      document.getElementById("wh-cap").textContent = Number(production.warehouseCapMilk || 0).toFixed(0);
-      document.getElementById("wh-rate").textContent = rate;
-
-      const capNum = Number(production.warehouseCapMilk || 0);
-      const readyNum = Number(production.producibleMilk || 0);
-      const pct = capNum > 0 ? Math.min(100, Math.round((readyNum / capNum) * 100)) : 0;
-      document.getElementById("wh-bar").style.width = pct + "%";
-      document.getElementById("wh-status-txt").textContent = pct >= 100 && capNum > 0
-        ? "Warehouse Full (24h cap reached)"
-        : `Warehouse fill: ${pct}%`;
-
-      renderFarmCows();
-      renderShop();
-      renderTasks();
-      renderInvite();
-      renderWallet();
-    }
-
-    function renderFarmCows() {
-      const cows = appData.my_cows || [];
-      const active = cows.filter((c) => c.status === "active");
-      document.getElementById("active-cow-count").textContent = active.length;
-
-      document.getElementById("pasture-cows").innerHTML = active.length
-        ? active.map((c, idx) => `
-            <div class="pasture-cow">
-              <span>${COW_EMOJIS[idx % COW_EMOJIS.length]}</span>
-              <span>${c.name}</span>
-              <span style="color:#15803d;">+${c.daily_milk_rate}/d</span>
-            </div>
-          `).join("")
-        : `<div class="pasture-cow">🌾 No active cows yet — tap + Buy Cow to start</div>`;
-
-      document.getElementById("my-cows-list").innerHTML = cows.length
-        ? cows.map((c) => `
-            <div class="task-row">
-              <div>
-                <div style="font-size:14px;font-weight:900;">${c.name} <span class="r-pill">${String(c.status).toUpperCase()}</span></div>
-                <div class="section-sub">${c.daily_milk_rate} Milk/day • Expires: ${c.expires_at}</div>
-              </div>
-              ${c.status === "expired" ? `<button class="g-btn btn-gold btn-xs" onclick="switchTab('shop')">Repurchase</button>` : ""}
-            </div>
-          `).join("")
-        : "No cows purchased yet. Visit Shop to buy!";
-    }
-
-    function renderShop() {
-      const cows = appData.cow_types || [];
-      const rate = Number(appData.settings.milk_per_usdt || 1000);
-
-      document.getElementById("shop-cards").innerHTML = cows.map((c, idx) => {
-        const qty = getQty(c.id);
-        const dailyMilkOne = Number(((c.price_usdt * (c.daily_return_pct / 100)) * rate).toFixed(0));
-        const dailyUsdtOne = Number((c.price_usdt * (c.daily_return_pct / 100)).toFixed(2));
-        const totalCost = (Number(c.price_usdt) * qty).toFixed(2);
-        const tierClass = `tier-${(idx % 5) + 1}`;
-        const emoji = COW_EMOJIS[idx % COW_EMOJIS.length];
-
-        return `
-          <div class="cow-card">
-            <div class="cow-card-top">
-              <div class="cow-avatar ${tierClass}">${emoji}</div>
-              <div style="flex:1;min-width:0;">
-                <div class="row">
-                  <div style="font-size:16px;font-weight:900;">${c.name}</div>
-                  <span class="r-pill">${c.lifespan_days} Days</span>
-                </div>
-                <div class="rate-pills">
-                  <span class="r-pill">🥛 ${dailyMilkOne * qty} Milk/day</span>
-                  <span class="r-pill">💵 $${(dailyUsdtOne * qty).toFixed(2)}/day</span>
-                  <span class="r-pill">📈 ${c.daily_return_pct}% Daily</span>
-                </div>
-                <div class="row" style="margin-top:8px;">
-                  <div class="qty-stepper" style="margin-top:0;">
-                    <button class="qty-btn" onclick="stepQty(${c.id}, -1)">−</button>
-                    <span class="qty-val">${qty}</span>
-                    <button class="qty-btn" onclick="stepQty(${c.id}, 1)">+</button>
-                  </div>
-                  <button class="g-btn btn-green btn-sm" onclick="buyCow(${c.id}, ${qty})">
-                    Buy • $${totalCost}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderTasks() {
-      const tasks = appData.tasks || [];
-      const claimed = new Set(appData.claimed_task_ids || []);
-
-      document.getElementById("tasks-container").innerHTML = tasks.length
-        ? tasks.map((t) => {
-            const done = claimed.has(t.id);
-            const currBadge = String(t.reward_currency).toUpperCase() === "USDT" ? "💵" : "🥛";
-            return `
-              <div class="task-row">
-                <div style="min-width:0;">
-                  <div style="font-size:14px;font-weight:900;">${t.title}</div>
-                  <div class="section-sub">${currBadge} +${t.reward_amount} ${String(t.reward_currency).toUpperCase()}</div>
-                </div>
-                <div style="display:flex;gap:6px;flex-shrink:0;">
-                  ${t.action_url ? `<a class="g-btn btn-blue btn-xs" style="text-decoration:none;" href="${t.action_url}" target="_blank" rel="noopener">Open</a>` : ""}
-                  <button class="g-btn ${done ? "btn-gold" : "btn-green"} btn-xs" ${done ? "disabled" : ""} onclick="claimTask(${t.id})">
-                    ${done ? "Claimed" : "Claim"}
-                  </button>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : "No active tasks right now.";
-    }
-
-    function renderInvite() {
-      const ref = appData.referral || { total_invites: 0, levels: [] };
-      const levels = ref.levels || [];
-      document.getElementById("stat-invites").textContent = ref.total_invites;
-
-      document.getElementById("ref-levels-grid").innerHTML = levels.length
-        ? levels.slice(0, 3).map((l, i) => `
-            <div class="lvl-box lvl-${(i % 3) + 1}">
-              <div class="lvl-pct">${l.commission_pct}%</div>
-              <div class="lvl-lbl">Level ${l.level}</div>
-              <div class="section-sub" style="font-size:10px;">USDT only</div>
-            </div>
-          `).join("")
-        : `
-          <div class="lvl-box lvl-1"><div class="lvl-pct">5%</div><div class="lvl-lbl">Level 1</div><div class="section-sub" style="font-size:10px;">USDT only</div></div>
-          <div class="lvl-box lvl-2"><div class="lvl-pct">2%</div><div class="lvl-lbl">Level 2</div><div class="section-sub" style="font-size:10px;">USDT only</div></div>
-          <div class="lvl-box lvl-3"><div class="lvl-pct">1%</div><div class="lvl-lbl">Level 3</div><div class="section-sub" style="font-size:10px;">USDT only</div></div>
-        `;
-
-      const botUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.receiver && tg.initDataUnsafe.receiver.username) || "YourFarmBot";
-      document.getElementById("ref-link-text").textContent = `https://t.me/${botUser}?start=${appData.user.telegram_id}`;
-    }
-
-    function renderWallet() {
-      const { user, settings, deposit_info } = appData;
-      document.getElementById("wallet-swap-rate").textContent = settings.milk_per_usdt;
-      document.getElementById("wallet-milk-bal").textContent = Number(user.milk_balance || 0).toFixed(2);
-      document.getElementById("dep-wallet").textContent = deposit_info.master_wallet || "Configure MASTER_TON_WALLET";
-      document.getElementById("dep-memo").textContent = deposit_info.memo;
-      document.getElementById("wd-bal").textContent = "$" + Number(user.usdt_balance || 0).toFixed(2);
-      document.getElementById("wd-min").textContent = settings.min_withdraw_usdt;
-      previewSwap();
-    }
-
-    function previewSwap() {
-      const rate = Number((appData && appData.settings && appData.settings.milk_per_usdt) || 1000);
-      const amt = Number(document.getElementById("swap-amt").value || 0);
-      const out = amt >= rate ? (amt / rate).toFixed(4) : "0.0000";
-      document.getElementById("swap-preview").textContent = `You will receive: $${out} USDT`;
-    }
-
-    async function collectMilk() {
-      try {
-        const res = await apiCall("/api/collect", "POST");
-        showToast(`Collected ${res.collected_milk} Milk!`);
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    async function buyCow(cowTypeId, qty) {
-      try {
-        await apiCall("/api/buy-cow", "POST", { cow_type_id: cowTypeId, qty });
-        showToast(`Purchased ${qty} cow(s) for 15 days!`);
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    async function doSwap() {
-      try {
-        const milk_amount = Number(document.getElementById("swap-amt").value);
-        const res = await apiCall("/api/swap", "POST", { milk_amount });
-        showToast(`Swapped ${res.swapped_milk} Milk -> $${res.received_usdt} USDT`);
-        document.getElementById("swap-amt").value = "";
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    async function claimTask(taskId) {
-      try {
-        const res = await apiCall("/api/claim-task", "POST", { task_id: taskId });
-        showToast(`Claimed +${res.reward_amount} ${String(res.reward_currency).toUpperCase()}`);
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    async function doWithdraw() {
-      try {
-        const wallet_address = document.getElementById("wd-addr").value.trim();
-        const amount_usdt = Number(document.getElementById("wd-amt").value);
-        await apiCall("/api/withdraw", "POST", { wallet_address, amount_usdt });
-        showToast("Withdraw request submitted!");
-        document.getElementById("wd-amt").value = "";
-        await initApp();
-      } catch (err) { showToast(err.message); }
-    }
-
-    function copyTextValue(text, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      showToast(msg);
-    }
-
-    function shareInvite() {
-      const link = document.getElementById("ref-link-text").textContent;
-      if (tg && tg.openTelegramLink) {
-        const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Join Moo Valley and earn Milk & USDT!")}`;
-        tg.openTelegramLink(shareUrl);
-      } else {
-        copyTextValue(link, "Invite link copied!");
-      }
-    }
-
-    // Admin actions
-    function admHdr() {
-      return { "x-admin-secret": document.getElementById("adm-secret").value.trim() };
+        const telegram_id = document.getElementById("adm-ban-tg").value.trim();
+        await api("/admin/ban-user", "POST", { telegram_id, is_banned }, admHdr());
+        toast(is_banned ? `Banned ${telegram_id}` : `Unbanned ${telegram_id}`);
+      } catch (e) { toast(e.message); }
     }
 
     async function admSaveSettings() {
       try {
-        await apiCall("/admin/settings", "POST", {
+        await api("/admin/settings", "POST", {
           milk_per_usdt: Number(document.getElementById("adm-rate").value) || null,
           warehouse_cap_hours: Number(document.getElementById("adm-cap").value) || null,
           min_withdraw_usdt: Number(document.getElementById("adm-minwd").value) || null,
         }, admHdr());
-        showToast("Settings saved!");
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        toast("Settings updated!");
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
     async function admSaveCow() {
       try {
-        await apiCall("/admin/cow", "POST", {
+        await api("/admin/cow", "POST", {
           id: Number(document.getElementById("adm-cow-id").value),
           price_usdt: Number(document.getElementById("adm-cow-price").value) || null,
           lifespan_days: Number(document.getElementById("adm-cow-days").value) || null,
         }, admHdr());
-        showToast("Cow tier updated!");
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        toast("Cow updated!");
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
     async function admAddTask() {
       try {
-        await apiCall("/admin/task", "POST", {
+        await api("/admin/task", "POST", {
           title: document.getElementById("adm-task-title").value.trim(),
           reward_currency: document.getElementById("adm-task-curr").value,
           reward_amount: Number(document.getElementById("adm-task-amt").value),
         }, admHdr());
-        showToast("Task created!");
+        toast("Task added!");
         document.getElementById("adm-task-title").value = "";
         document.getElementById("adm-task-amt").value = "";
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    async function admSyncDeposits() {
+    async function admSyncTon() {
       try {
-        const res = await apiCall("/admin/sync-deposits", "POST", {}, admHdr());
-        showToast("TON Sync Credited: " + ((res.result && res.result.credited) || 0));
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        const r = await api("/admin/sync-deposits", "POST", {}, admHdr());
+        toast("TON Credited: " + ((r.result && r.result.credited) || 0));
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    async function admLoadWithdrawals() {
+    async function admLoadWd() {
       try {
-        const res = await apiCall("/admin/withdrawals", "GET", null, admHdr());
-        const list = res.withdrawals || [];
-        document.getElementById("adm-wd-output").innerHTML = list.length
-          ? list.map((w) => `
-              <div class="task-row" style="margin-top:6px;">
-                <div>
-                  <div><strong>#${w.id}</strong> • TG:${w.telegram_id} • <strong>$${w.amount_usdt}</strong> (${w.status})</div>
-                  <div class="section-sub">${w.wallet_address}</div>
-                </div>
+        const r = await api("/admin/withdrawals", "GET", null, admHdr());
+        const rows = r.withdrawals || [];
+        document.getElementById("adm-wd-box").innerHTML = rows.length
+          ? rows.map((w) => `
+              <div class="item-card">
+                <div><strong>#${w.id}</strong> TG:${w.telegram_id} • <strong>$${w.amount_usdt}</strong> (${w.status})</div>
+                <div class="sub">${w.wallet_address}</div>
                 ${w.status === "pending" ? `
-                  <div style="display:flex;gap:4px;">
-                    <button class="g-btn btn-green btn-xs" onclick="admWdAction(${w.id}, 'approve')">Approve</button>
-                    <button class="g-btn btn-red btn-xs" onclick="admWdAction(${w.id}, 'reject')">Reject</button>
+                  <div class="g2" style="margin-top:6px;">
+                    <button class="btn b-green b-xs" onclick="admWdAct(${w.id}, 'approve')">Approve</button>
+                    <button class="btn b-red b-xs" onclick="admWdAct(${w.id}, 'reject')">Reject</button>
                   </div>
                 ` : ""}
               </div>
             `).join("")
-          : "No withdrawals yet.";
-      } catch (err) { showToast(err.message); }
+          : "No withdrawals.";
+      } catch (e) { toast(e.message); }
     }
 
-    async function admWdAction(id, action) {
+    async function admWdAct(id, action) {
       try {
-        await apiCall("/admin/withdraw/action", "POST", { id, action }, admHdr());
-        showToast(`Withdrawal ${action}d!`);
-        await admLoadWithdrawals();
-        await initApp();
-      } catch (err) { showToast(err.message); }
+        await api("/admin/withdraw/action", "POST", { id, action }, admHdr());
+        toast(`Withdrawal ${action}d`);
+        await admLoadWd();
+        await bootstrap();
+      } catch (e) { toast(e.message); }
     }
 
-    initApp();
+    bootstrap();
   </script>
 </body>
 </html>
